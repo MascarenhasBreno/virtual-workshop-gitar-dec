@@ -84,7 +84,7 @@ To run Stage 3's merge yourself, you need both settings below. Set them up any t
    | Field | Value |
    |---|---|
    | Ruleset name | `require-tests` |
-   | Enforcement status | **Active** (it starts on **Disabled**) |
+   | Enforcement status | Choose **Active**, not **Evaluate** (it starts on **Disabled**). Evaluate saves without enforcing, so the red pull request still shows **Merge pull request** |
    | Bypass list | Empty |
    | Target branches | **Add target > Include default branch** |
    | Restrict deletions | Checked (default) |
@@ -93,6 +93,8 @@ To run Stage 3's merge yourself, you need both settings below. Set them up any t
    | Require status checks to pass | Checked |
    | Require branches to be up to date before merging | Unchecked (default) |
    | Status checks | **Add checks**, type `test`, select **test** (GitHub Actions) |
+
+   If you don't see the status checks list, click **Show additional settings**.
 
    Click **Create**. GitHub may ask you to confirm access with your password, passkey, or two-factor code before it saves the ruleset. You should then see `require-tests` in the rulesets list. The picker lists `test` only after it has run, so wait for the first `test` run on your pull requests. If you only see **Add manually**, no run has finished yet. You can also run **Actions > Test > Run workflow** on `main`, then search again. No `test` run after 5 minutes? Follow the shared screen for Stage 3.
 
